@@ -1,0 +1,121 @@
+<section class="page">
+  <div class="page-header">
+    <div>
+      <span class="page-tag">ESP32</span>
+      <h2>Acceso</h2>
+      <p>el usuario puede marcar su entrada o salida.</p>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert error">
+    {{ error }}
+  </div>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h3>Datos de prueba</h3>
+        <p>Ingresa los datos del dispositivo y la huella registrada.</p>
+      </div>
+    </div>
+
+    <form #accessForm="ngForm" class="form-grid cols-3" novalidate>
+      <div class="field">
+        <label for="fingerprintId">Fingerprint ID</label>
+        <input
+          id="fingerprintId"
+          type="number"
+          name="fingerprintId"
+          [(ngModel)]="form.fingerprintId"
+          placeholder="Ej. 1"
+          required
+          min="1"
+        />
+      </div>
+
+      <div class="field">
+        <label for="deviceId">Device ID</label>
+        <input
+          id="deviceId"
+          name="deviceId"
+          [(ngModel)]="form.deviceId"
+          placeholder="Ej. ESP32-01"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="apiKey">API key</label>
+        <input
+          id="apiKey"
+          type="password"
+          name="apiKey"
+          [(ngModel)]="form.apiKey"
+          placeholder="Clave del dispositivo"
+          required
+        />
+      </div>
+    </form>
+
+    <div class="action-row">
+      <button
+        class="btn btn-success"
+        type="button"
+        (click)="checkIn()"
+        [disabled]="loading || accessForm.invalid"
+      >
+        {{ loading ? 'Procesando...' : 'Marcar entrada' }}
+      </button>
+
+      <button
+        class="btn btn-secondary"
+        type="button"
+        (click)="checkOut()"
+        [disabled]="loading || accessForm.invalid"
+      >
+        {{ loading ? 'Procesando...' : 'Marcar salida' }}
+      </button>
+    </div>
+  </article>
+
+  <article class="card result" *ngIf="result">
+    <div class="result-header">
+      <div>
+        <h3>Respuesta del backend</h3>
+        <p>Resultado de la solicitud enviada al sistema.</p>
+      </div>
+
+      <div
+        class="result-status"
+        [class.ok]="result.access"
+        [class.bad]="!result.access"
+      >
+        {{ result.access ? 'Acceso permitido' : 'Acceso denegado' }}
+      </div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-item">
+        <span>Mensaje</span>
+        <strong>{{ result.message }}</strong>
+      </div>
+
+      <div class="result-item">
+        <span>Tipo</span>
+        <strong>{{ result.type || 'N/A' }}</strong>
+      </div>
+
+      <div class="result-item">
+        <span>Dispositivo</span>
+        <strong>{{ result.deviceId || form.deviceId }}</strong>
+      </div>
+
+      <div class="result-item" *ngIf="result.member">
+        <span>Socio</span>
+        <strong>
+          {{ result.member.fullName || result.member.id }}
+        </strong>
+      </div>
+    </div>
+  </article>
+</section>

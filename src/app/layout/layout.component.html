@@ -1,0 +1,99 @@
+<div class="layout" [class.sidebar-collapsed]="sidebarCollapsed">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">GA</div>
+
+      <div>
+        <h2>Gym Access</h2>
+        <p>Control biométrico</p>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <span class="menu-icon"></span>
+        Dashboard
+      </a>
+
+      <a routerLink="/members" routerLinkActive="active">
+        <span class="menu-icon"></span>
+        Socios
+      </a>
+
+      <a routerLink="/fingerprints" routerLinkActive="active">
+        <span class="menu-icon"></span>
+        Huellas
+      </a>
+
+      <a routerLink="/memberships" routerLinkActive="active">
+        <span class="menu-icon"></span>
+        Membresías
+      </a>
+
+      <a routerLink="/attendance" routerLinkActive="active">
+        <span class="menu-icon"></span>
+        Asistencias
+      </a>
+
+      <a routerLink="/devices" routerLinkActive="active">
+        <span class="menu-icon"></span>
+        Dispositivos
+      </a>
+
+      <a routerLink="/access" routerLinkActive="active">
+        <span class="menu-icon"></span>
+        Prueba de acceso
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout" type="button" (click)="logout()">
+        Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          class="sidebar-toggle"
+          type="button"
+          (click)="toggleSidebar()"
+          [class.closed]="sidebarCollapsed"
+          [attr.aria-expanded]="!sidebarCollapsed"
+          aria-label="Abrir o cerrar menú"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div>
+          <span class="topbar-tag">Panel administrativo</span>
+          <h1>Gestión del gimnasio</h1>
+          <p>Control de socios, membresías, huellas y accesos.</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-avatar">
+          {{ authService.user()?.fullName ? authService.user()?.fullName?.charAt(0) : 'A' }}
+        </div>
+
+        <div>
+          <strong>{{ authService.user()?.fullName || 'Administrador' }}</strong>
+          <span>{{ authService.user()?.email || 'Sistema Gym' }}</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

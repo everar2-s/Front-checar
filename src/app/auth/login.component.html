@@ -1,0 +1,163 @@
+<div class="auth-page">
+  <section class="auth-hero">
+    <div class="brand">
+    
+    </div>
+
+    <div class="hero-content">
+      <h1>Control inteligente para tu gimnasio</h1>
+      <p>
+        Administra socios, membresías, huellas digitales, asistencias y más
+        desde una sola plataforma.
+      </p>
+
+      <div class="hero-features">
+        <span>Socios</span>
+        <span>Membresías</span>
+        <span>Huellas</span>
+        <span>Asistencias</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-card">
+    <div class="card-header">
+      <h2>{{ mode === 'login' ? 'Bienvenido de nuevo' : 'Crear administrador' }}</h2>
+      <p>
+        {{
+          mode === 'login'
+            ? 'Ingresa tus credenciales para acceder al sistema.'
+            : 'Registra una cuenta administradora para comenzar.'
+        }}
+      </p>
+    </div>
+
+    <div class="tabs">
+      <button
+        type="button"
+        [class.active]="mode === 'login'"
+        (click)="setMode('login')"
+      >
+        Iniciar sesión
+      </button>
+
+      <button
+        type="button"
+        [class.active]="mode === 'register'"
+        (click)="setMode('register')"
+      >
+        Crear administrador
+      </button>
+    </div>
+
+    <div *ngIf="error" class="alert error" role="alert">
+      {{ error }}
+    </div>
+
+    <div *ngIf="success" class="alert success" role="status">
+      {{ success }}
+    </div>
+
+    <!-- LOGIN -->
+    <form
+      *ngIf="mode === 'login'"
+      #loginNgForm="ngForm"
+      (ngSubmit)="login()"
+      class="form"
+      novalidate
+    >
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input
+          id="loginEmail"
+          type="email"
+          name="loginEmail"
+          [(ngModel)]="loginForm.email"
+          placeholder="admin@gym.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="loginPassword">Contraseña</label>
+        <input
+          id="loginPassword"
+          type="password"
+          name="loginPassword"
+          [(ngModel)]="loginForm.password"
+          placeholder="Ingresa tu contraseña"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <button
+        class="btn btn-primary"
+        type="submit"
+        [disabled]="loading || loginNgForm.invalid"
+      >
+        <span *ngIf="!loading">Entrar al sistema</span>
+        <span *ngIf="loading">Entrando...</span>
+      </button>
+    </form>
+
+    <!-- REGISTRO -->
+    <form
+      *ngIf="mode === 'register'"
+      #registerNgForm="ngForm"
+      (ngSubmit)="register()"
+      class="form"
+      novalidate
+    >
+      <div class="field">
+        <label for="fullName">Nombre completo</label>
+        <input
+          id="fullName"
+          name="fullName"
+          [(ngModel)]="registerForm.fullName"
+          placeholder="Nombre del administrador"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="registerEmail">Email</label>
+        <input
+          id="registerEmail"
+          type="email"
+          name="registerEmail"
+          [(ngModel)]="registerForm.email"
+          placeholder="admin@gym.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="registerPassword">Contraseña</label>
+        <input
+          id="registerPassword"
+          type="password"
+          name="registerPassword"
+          [(ngModel)]="registerForm.password"
+          placeholder="Mínimo 6 caracteres"
+          autocomplete="new-password"
+          required
+          minlength="6"
+        />
+        <small>La contraseña debe tener al menos 6 caracteres.</small>
+      </div>
+
+      <button
+        class="btn btn-primary"
+        type="submit"
+        [disabled]="loading || registerNgForm.invalid"
+      >
+        <span *ngIf="!loading">Crear administrador</span>
+        <span *ngIf="loading">Registrando...</span>
+      </button>
+    </form>
+  </section>
+</div>
